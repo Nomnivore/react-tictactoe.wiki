@@ -138,7 +138,7 @@ export const Square = ({ idx, value }) => {
 </div>
 ```
 
-[Checkpoint 1 Snapshot]()
+[Checkpoint 1 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/b834188a257a3c7620c1512ff132b3f0c1bd0899)
 
 ### Adding Click Functionality and Alternating Turns
 We need another variable to determine which player's turn it is. Just like with our board squares, we are going to use another `useState` hook with a default value of `true`.
@@ -206,7 +206,7 @@ You should now be able to test the functionality of clicking on a square and wat
 </h2>
 ```
 
-[Checkpoint 2 Snapshot]()
+[Checkpoint 2 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/a10be36a367652d56041fbda36a626992727e363)
 
 ### Checking Game Over and Resets
 We're going to add an element to our App JSX to display the game over message. This time, we'll take advantage of the `useRef` hook to store a reference to the message element. We're also going to use another `useState` hook to check if the game is over or not.
@@ -331,7 +331,7 @@ It's pretty simple, but it's a great demonstration of how powerful React can be.
 
 Test your application and ensure that there are no errors. your app now has full functionality!
 
-[Checkpoint 3 Snapshot]()
+[Checkpoint 3 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/42666ffe4c5c73c7ba5fa269344a479315615f2a)
 
 ### Extra: Rainbow Hovers for Squares
 
@@ -461,7 +461,7 @@ Your app should now have some fancy border styles and color highlights on hover!
 
 ![image](https://user-images.githubusercontent.com/6979410/200028981-30cc124a-32b2-4f39-bc1e-795ea6904d0b.png)
 
-[Checkpoint 4 Snapshot]()
+[Checkpoint 4 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/d67e4b58f32e705a2fc5b2e6952001c02c25e102)
 
 ## Assessment
 
