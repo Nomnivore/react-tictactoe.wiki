@@ -413,7 +413,55 @@ Finally, we'll add an inline event handler to reset the background color when th
 Enjoy the lights!
 
 ### Extra: Border Styles for New Games
+The final extra add-on for this application is going to change the border style of the squares every time a new game starts. To do this, we're going to use another `useEffect` hook, but it will be declared a little differently than the first one. Remember that the `useEffect` hook can be passed an array of dependencies that will cause the callback function to re-fire.
 
+Since we're utilizing that `random` helper function from before, we'll need to import that to our `App.jsx` as well.
+
+**Add the `random` import to the top of the `App.jsx` file:**
+```js
+// App.jsx
+
+import { random } from "./util";
+```
+
+**Add this hook to the App component** just after the existing `useEffect` hook that we already have:
+```js
+// App.jsx
+
+// useEffect() => {
+// ...
+// });
+
+useEffect(() => {
+  if (!gameOver) {
+    const allSquares = document.getElementsByClassName("square");
+    const borders = [
+      "hidden",
+      "dotted",
+      "dashed",
+      "solid",
+      "double",
+      "groove",
+      "ridge",
+    ];
+
+    const newBorder = borders[random(borders.length) - 1];
+    for (const sq of allSquares) {
+      sq.style.borderStyle = newBorder;
+    }
+  }
+}, [gameOver]);
+```
+*Note that this may not be best-practice for manipulating the DOM in React, but will work for our demonstration purposes here*
+
+So, what we are doing here is waiting for our `gameOver` dependency supplied in the second parameter of the hook to change, which happens when the app first launches (because of the initial `useState` declaration), when the game is over, and when the "RESET" button is clicked after the game is over. If, after any of these actions, `gameOver == false`, we pick a random border style from the supplied list and change the style of all of the squares to match. The most important thing to note here is how the dependency array ties in with the callback function, both supplied to the `useEffect` hook.
+
+
+Your app should now have some fancy border styles and color highlights on hover!
+
+![image](https://user-images.githubusercontent.com/6979410/200028981-30cc124a-32b2-4f39-bc1e-795ea6904d0b.png)
+
+[Checkpoint 4 Snapshot]()
 
 ## Assessment
 
