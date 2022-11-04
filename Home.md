@@ -63,7 +63,7 @@ Run the following command in your terminal to install  the necessary dependencie
 ```console
 npm install
 ```
-If you get an error here, you most likely do not have Node.js properly installed on your machine, or it is out of date.
+If you get an error here, you most likely do not have Node.js properly installed on your machine, or it is out of date. You can find an installer link down at the bottom of the page, in the Additional Resources section.
 
 Next, we'll start a live development server by running the following command so that we can see our changes locally whenever we save:
 ```console
