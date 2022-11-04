@@ -22,7 +22,9 @@ This training module is intended to help people new to React understand some of 
 
 ## Introduction to React (What is React)
 
+React is a framework for JavaScript that makes it easy to create a webpage that users can interact with. React accomplishes this using three things, Components that can be called to accomplish tasks, Hooks that will allow information to be kept between renders, and JSX that allows you to pass html like code from your JavaScript to the page. 
 
+The main reason "good understanding of both HTML and JavaScript" is included in the list of requirements is the fact that while these may be new concepts to you, they will still utilize basic concepts like arrow functions and calling the class of a specific html element.
 
 ## Starting a React Project with Vite
 
