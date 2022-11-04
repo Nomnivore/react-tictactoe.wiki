@@ -90,7 +90,7 @@ To do that, we will use the `useState` hook to allow this data to persist betwee
 ```js
 // function App() {
 
-const [squares, setSquares] = useState(new Array(9).fill(null));
+const [squares, setSquares] = useState(new Array(9).fill(null))
 ```
 
 We are going to use a helper function within our App component to create a series of 9 `Square` components to represent this array. Take note of the `Square.jsx` file, which contains a nearly empty component, and how we have already imported it in `App.jsx` using destructuring syntax:
@@ -153,6 +153,8 @@ export const Square = ({ idx, value }) => {
 </div>
 ```
 
+If you want to make sure that everything is working at this point, you can change {value} to {idx} to ensure it is working. If the squares have numbers in them, then everything is working, and you should switch the idx back to value.
+
 [Checkpoint 1 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/b834188a257a3c7620c1512ff132b3f0c1bd0899)
 
 ### Adding Click Functionality and Alternating Turns
@@ -170,17 +172,17 @@ We're going to make a function within App handle what happens whenever a square 
 ```js
 function squareClicked(idx) {
   setSquares((oldSquares) => {
-    const newSquares = [...oldSquares];
-    newSquares[idx] = turnX ? "X" : "O";
+    const newSquares = [...oldSquares]
+    newSquares[idx] = turnX ? "X" : "O"
 
-    return newSquares;
+    return newSquares
   });
 
-  setTurnX((current) => !current);
+  setTurnX((current) => !current)
 }
 ```
 
-So what's going on here? We are using the `setSquares` function to update our `squares` state variable. Since we want to base the new value off of the old value, we pass in a function, copy the array, modify it based on who's turn it is, and return the new array to be the board's state.
+So what's going on here? We are using the `setSquares` function to update our `squares` state variable. Since we want to base the new value off of the old value, we pass in a function, copy the array using ...oldSquares, modify it based on who's turn it is, and return the new array to be the board's state.
 Next, we use `setTurnX` with the same function syntax (the `return` is implied here because it is one-line) to flip the boolean variable and change turns.
 
 **Pass the function as a property to our Square component** inside of our `renderSquares` function by adding **this line** to our `<Square />` JSX:
@@ -192,7 +194,7 @@ Next, we use `setTurnX` with the same function syntax (the `return` is implied h
 // /> ...
 ```
 
-In `Square.jsx`, we need to accept the new property and utilize it in a `onClick` HTML property in our div. We'll give the `onClick` property an inline function that only calls `handleClick` if the square is empty.
+In `Square.jsx`, we need to accept the new property and utilize it in a `onClick` HTML property in our div opening tag. We'll give the `onClick` property an inline function that only calls `handleClick` if the square is empty.
 
 **Apply these changes by updating the Square.jsx file like this**:
 ```jsx
@@ -211,7 +213,7 @@ export const Square = ({ idx, value, handleClick }) => {
 
 You should now be able to test the functionality of clicking on a square and watching the alternating 'X's and 'O's appear as you click. But how do we know who's turn it is? Let's add a display for that now.
 
-**Change the `<h2>` element in the App return JSX** to look like this:
+**Change the `<h2>` element in the return JSX of App** to look like this:
 ```jsx
 // App.jsx
 // <h1 className="title"> ...
@@ -220,6 +222,8 @@ You should now be able to test the functionality of clicking on a square and wat
   <span className="turnIndicator">{turnX ? "X" : "O"}</span>
 </h2>
 ```
+
+If you want to reset the board at this point, you will need to refresh the page.
 
 [Checkpoint 2 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/a10be36a367652d56041fbda36a626992727e363)
 
@@ -231,8 +235,8 @@ We're going to add an element to our App JSX to display the game over message. T
 // App.jsx
 
 // const [turnX, ...
-const [gameOver, setGameOver] = useState(false);
-const winMsg = useRef(null);
+const [gameOver, setGameOver] = useState(false)
+const winMsg = useRef(null)
 ```
 
 **Add the "winMsg" `span` to our return JSX** and use the `ref=` attribute to bind this element to our `useRef` variable declared in the last snippet.
@@ -251,7 +255,7 @@ const winMsg = useRef(null);
 // App.js
 
 // function squareClicked(idx) {
-  if (gameOver) return;
+  if (gameOver) return
 
   // setSquares( ...
 ```
@@ -272,24 +276,24 @@ function checkWinner() {
     [2, 5, 8],
     [0, 4, 8],
     [2, 4, 6],
-  ];
+  ]
 
   for (const condition of conditions) {
     if (
-      squares[condition[0] &&
+      squares[condition[0]] &&
       squares[condition[0]] == squares[condition[1]] &&
       squares[condition[1]] == squares[condition[2]]
     ) {
-      return squares[condition[0]]; // returns "X" or "O"
+      return squares[condition[0]] // returns "X" or "O"
     }
   }
 
   // check draw
   if (squares.some((val) => val === null)) {
     // there are turns left
-    return false;
+    return false
   } else {
-    return "DRAW";
+    return "DRAW"
   }
 }
 
@@ -307,14 +311,14 @@ So we have the function that checks for winners, but where do we call it? That i
 useEffect(() => {
   const winner = checkWinner();
   if (winner) {
-    setGameOver(true);
+    setGameOver(true)
     if (winner == "DRAW") {
-      winMsg.current.innerText = "It's a draw!";
+      winMsg.current.innerText = "It's a draw!"
     } else {
-      winMsg.current.innerText = winner + " wins!";
+      winMsg.current.innerText = winner + " wins!"
     }
   } else {
-    winMsg.current.innerText = "";
+    winMsg.current.innerText = ""
   }
 });
 ```
@@ -328,9 +332,9 @@ At this point, we can click squares to take turns and the game will detect when 
 // App.jsx
 
 function resetGame() {
-  setSquares(new Array(9).fill(null));
-  setTurnX(true);
-  setGameOver(false);
+  setSquares(new Array(9).fill(null))
+  setTurnX(true)
+  setGameOver(false)
 }
 ```
 
@@ -359,8 +363,8 @@ We are going to use a `useRef` hook to store a reference to the square's `<div>`
 ```js
 // Square.jsx
 
-import { useRef } from "react";
-import { random } from "./util";
+import { useRef } from "react"
+import { random } from "./util"
 ```
 
 **Declare a `useRef` variable** at the top inside of the Square component.
@@ -368,7 +372,7 @@ import { random } from "./util";
 // Square.jsx
 
 // export const Square = ({ idx, ...
-  const theSquare = useRef(null);
+  const theSquare = useRef(null)
 ```
 
 **Connect our ref to the `<div>`** in the return JSX by adding the `ref=` attribute:
@@ -393,9 +397,9 @@ Next, we're going to add a function to handle the `mouseOver` event and pass it 
 function handleMouseOver(event) {
   const newColor = `rgba(${random(255)}, ${random(255)}, ${random(
     255
-  )}, .65)`;
+  )}, .65)`
 
-  theSquare.current.style.background = newColor;
+  theSquare.current.style.background = newColor
 }
 
 // return ( ...
@@ -416,7 +420,7 @@ Here we are using the `random` utility function to assist in generating a random
 
 Finally, we'll add an inline event handler to reset the background color when the mouse leaves the square.
 
-**Add this event handler** as another attribute of the `<div>`:
+**Add this event handler** as another attribute of the div opening tag:
 ```jsx
 // Square.jsx
 
@@ -437,7 +441,7 @@ Since we're utilizing that `random` helper function from before, we'll need to i
 ```js
 // App.jsx
 
-import { random } from "./util";
+import { random } from "./util"
 ```
 
 **Add this hook to the App component** just after the existing `useEffect` hook that we already have:
@@ -446,11 +450,11 @@ import { random } from "./util";
 
 // useEffect() => {
 // ...
-// });
+// })
 
 useEffect(() => {
   if (!gameOver) {
-    const allSquares = document.getElementsByClassName("square");
+    const allSquares = document.getElementsByClassName("square")
     const borders = [
       "hidden",
       "dotted",
@@ -459,14 +463,14 @@ useEffect(() => {
       "double",
       "groove",
       "ridge",
-    ];
+    ]
 
-    const newBorder = borders[random(borders.length) - 1];
+    const newBorder = borders[random(borders.length) - 1]
     for (const sq of allSquares) {
-      sq.style.borderStyle = newBorder;
+      sq.style.borderStyle = newBorder
     }
   }
-}, [gameOver]);
+}, [gameOver])
 ```
 *Note that this may not be best-practice for manipulating the DOM in React, but will work for our demonstration purposes here*
 
@@ -479,7 +483,7 @@ Your app should now have some fancy border styles and color highlights on hover!
 
 [Checkpoint 4 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/27e0405fe9bf6a6f6b2fc9d175bde3a19774b095)
 
-### Bonus Challenge
+### Beyond the Training Module
 If you'd like to practice further by applying React concepts on your own, try making further modifications and adding additional features to this application. You won't be provided the code for these and they may require additional research, but generous hints will be provided if needed. Good luck!
 
 #### [ 1 ]: Unique Text Color for X and O
