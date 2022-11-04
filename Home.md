@@ -138,3 +138,69 @@ export const Square = ({ idx, value }) => {
 ```
 
 ### Adding click functionality and alternating turns
+We need another variable to determine which player's turn it is. Just like with our board squares, we are going to use another `useState` hook with a default value of `true`.
+
+**Add the following lines** to the top of your App component:
+```js
+// const [squares, ...
+const [turnX, setTurnX] = useState(true)
+```
+
+We're going to make a function within App handle what happens whenever a square gets clicked, and then pass that function to our `Square` component.
+
+**Let's add the function to our App now:**
+```js
+function squareClicked(idx) {
+  setSquares((oldSquares) => {
+    const newSquares = [...oldSquares];
+    newSquares[idx] = turnX ? "X" : "O";
+
+    return newSquares;
+  });
+
+  setTurnX((current) => !current);
+}
+```
+
+So what's going on here? We are using the `setSquares` function to update our `squares` state variable. Since we want to base the new value off of the old value, we pass in a function, copy the array, modify it based on who's turn it is, and return the new array to be the board's state.
+Next, we use `setTurnX` with the same function syntax (the `return` is implied here because it is one-line) to flip the boolean variable and change turns.
+
+**Pass the function as a property to our Square component** inside of our `renderSquares` function by adding **this line** to our `<Square />` JSX:
+```js
+// arr.push(
+  // <Square
+  // ...
+  handleClick={squareClicked}
+// /> ...
+```
+
+In `Square.jsx`, we need to accept the new property and utilize it in a `onClick` HTML property in our div. We'll give the `onClick` property an inline function that only calls `handleClick` if the square is empty.
+
+**Apply these changes by updating the Square.jsx file like this**:
+```jsx
+// Square.jsx
+export const Square = ({ idx, value, handleClick }) => {
+  return (
+    <div
+      className="square"
+      onClick={() => (value ? null : handleClick(idx))}
+    >
+      {value}
+    </div>
+  );
+};
+```
+
+You should now be able to test the functionality of clicking on a square and watching the alternating 'X's and 'O's appear as you click. But how do we know who's turn it is? Let's add a display for that now.
+
+**Change the `<h2>` element in the App return JSX** to look like this:
+```jsx
+// App.jsx
+// <h1 className="title"> ...
+<h2>
+  Player Turn:
+  <span className="turnIndicator">{turnX ? "X" : "O"}</span>
+</h2>
+```
+
+### Game over!
