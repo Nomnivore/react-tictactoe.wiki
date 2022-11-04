@@ -137,6 +137,8 @@ export const Square = ({ idx, value }) => {
 </div>
 ```
 
+[Checkpoint 1 Snapshot]()
+
 ### Adding click functionality and alternating turns
 We need another variable to determine which player's turn it is. Just like with our board squares, we are going to use another `useState` hook with a default value of `true`.
 
@@ -202,5 +204,7 @@ You should now be able to test the functionality of clicking on a square and wat
   <span className="turnIndicator">{turnX ? "X" : "O"}</span>
 </h2>
 ```
+
+[Checkpoint 2 Snapshot]()
 
 ### Game over!
