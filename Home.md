@@ -332,3 +332,90 @@ It's pretty simple, but it's a great demonstration of how powerful React can be.
 Test your application and ensure that there are no errors. your app now has full functionality!
 
 [Checkpoint 3 Snapshot]()
+
+### Extra: Rainbow Hovers for Squares
+
+Time to make things look a little crazy. Let's head over to our Square component and add a hover effect.
+
+We are going to use a `useRef` hook to store a reference to the square's `<div>` element, and our `random` function from the `util.js` file.
+
+**Add the following imports to the top of Square.jsx:**
+```js
+// Square.jsx
+
+import { useRef } from "react";
+import { random } from "./util";
+```
+
+**Declare a `useRef` variable** at the top inside of the Square component.
+```js
+// Square.jsx
+
+// export const Square = ({ idx, ...
+  const theSquare = useRef(null);
+```
+
+**Connect our ref to the `<div>`** in the return JSX by adding the `ref=` attribute:
+```jsx
+// Square.jsx
+
+// <div
+// className="square"
+// onClick={...
+  ref={theSquare}
+// >
+```
+
+Next, we're going to add a function to handle the `mouseOver` event and pass it as an attribute of the `<div>` in the return JSX.
+
+**Add this function to the Square component**, after the `useRef` hook and before the return statement:
+```js
+// Square.jsx
+
+// const theSquare = ...
+
+function handleMouseOver(event) {
+  const newColor = `rgba(${random(255)}, ${random(255)}, ${random(
+    255
+  )}, .65)`;
+
+  theSquare.current.style.background = newColor;
+}
+
+// return ( ...
+```
+
+Here we are using the `random` utility function to assist in generating a randomized RGBA color. The syntax may look a little funny if you aren't familiar with [Template Literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals), but it isn't important for this demonstration.
+
+
+**Add this function as an event attribute** to our `<div>`:
+```jsx
+// Square.jsx
+
+// <div
+// ...
+  onMouseOver={handleMouseOver}
+// >
+```
+
+Finally, we'll add an inline event handler to reset the background color when the mouse leaves the square.
+
+**Add this event handler** as another attribute of the `<div>`:
+```jsx
+// Square.jsx
+
+// <div
+// ...
+  onMouseOut={() => (theSquare.current.style.background = "transparent")}
+// >
+```
+
+Enjoy the lights!
+
+### Extra: Border Styles for New Games
+
+
+## Assessment
+
+
+## Further Reading
