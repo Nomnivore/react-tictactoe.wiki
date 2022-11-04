@@ -28,7 +28,15 @@ The main reason "good understanding of both HTML and JavaScript" is included in 
 
 ## Starting a React Project with Vite
 
+The easiest way to start a React project with Vite is to use the most recent version of Visual Studio Code (VSC). Vite is something that you should be able to use as long as you have Node version 16+ installed. If you open the terminal within VSC ( from the menu at the top or by pressing CTL + SHIFT + ` ), and type in node -v you can see what version you have installed. If you have the correct version of Node installed, you should now be able to create a React application using the following steps:
 
+1. Open a Folder within the explorer. The next step will account for whether or not your folder already has things in it
+2. Type ```npm create vite folderName``` in the terminal. The folder name can be replaced with a ```.``` to use the current folder, but this will delete everything in the folder if you type y for the next prompt
+3. If you used ```npm create vite folderName``` in the previous step then you will need to enter the newly created folder using ```cd folderName```
+4. Type ```npm install``` in the terminal to have npm install all of the React requirements. This step should also be done for React applications that you download since you need to locally install these requirements.
+5. Type ```npm run dev``` in the terminal. You can go to the page being run by either copy/pasting the link VSC provides into a browser, or CTRL + Clicking the link.
+
+Congratulations on starting a React application! Now you can start customizing your application to suit your needs. If you only want to use the App.css file for visual customizations, remember to delete references to the other one from index.html. 
 
 ## Using JSX to interop JS and HTML
 
