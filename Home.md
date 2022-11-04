@@ -463,6 +463,35 @@ Your app should now have some fancy border styles and color highlights on hover!
 
 [Checkpoint 4 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/d67e4b58f32e705a2fc5b2e6952001c02c25e102)
 
+### Bonus Challenge
+If you'd like to practice further by applying React concepts on your own, try making further modifications and adding additional features to this application. You won't be provided the code for these and they may require additional research, but generous hints will be provided if needed. Good luck!
+
+#### [ 1 ]: Unique Text Color for X and O
+We want to display any Square containing an X with one color, and Squares containing O with another. For example, red and blue. Bonus points if the user can change the colors themselves.
+
+<details>
+  <summary>See Hints</summary>
+
+  * `Square.jsx` can read its own `value` property and use that to set a custom CSS class or React `style` object.
+  * An HTML color input sets an inner value of a hex color string and fires the `onChange` event.
+  * You may need to pass an additional properties to the `Square` component.
+
+</details>
+
+
+#### [ 2 ]: Scorekeeping
+We want to keep a tally of how many games each player wins and display a simple scoreboard on screen. Bonus points if the scoreboard persists between refreshes (or closing/opening the browser) and includes functionality to reset.
+
+<details>
+  <summary>See Hints</summary>
+
+  * Think about React hooks and the best way to update a stateful value in this context
+  * The `localStorage` API allows for simple key-value pair storage in the user's browser.
+  * How can we make sure we are only loading from `localStorage` (or wherever the data persists) once, upon initial page load?
+  * Reset functionality already exists in this application for other data and works very similarly. Take inspiration!
+
+</details>
+
 ## Assessment
 
 
