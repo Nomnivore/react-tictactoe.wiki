@@ -11,7 +11,7 @@ This training module is designed to get you started with React by briefly coveri
 
 ## Training Module Overview
 
-
+This training module is intended to help people new to React understand some of its basic concepts. This module will start by explaining why someone would be interested in using React, along with explaining one of the popular ways of starting a React project. After providing this introductory background, we will explain how you can use jsx to create a web page, explain what React components are and their lifecycle, and provide an introductory explanation of what React hooks are and how to use them.
 
 ### Learning Objectives
 - Create a starter project with Vite
@@ -23,13 +23,17 @@ This training module is designed to get you started with React by briefly coveri
 ## Introduction to React (What is React)
 
 
+
 ## Starting a React Project with Vite
+
 
 
 ## Using JSX to interop JS and HTML
 
 
+
 ## React Components
+
 
 
 ## Common React Hooks
@@ -42,6 +46,7 @@ This training module is designed to get you started with React by briefly coveri
 
 
 ## Component Lifecycle
+
 
 
 ## Lab
@@ -71,7 +76,7 @@ The basic concept is to store our X and O placement data in an array and use Rea
 The first thing we will need to do is create a variable containing our board's current state. 
 To do that, we will use the `useState` hook to allow this data to persist between renders.
 
-**Add the following line** at the top inside the App function component in `App.jsx`:
+**Add the following line** at the top of the App function component in `App.jsx`:
 ```js
 // function App() {
 
@@ -496,4 +501,5 @@ We want to keep a tally of how many games each player wins and display a simple 
 ## Assessment
 
 
-## Further Reading
+## Additional Resources
+[Node Installer](https://nodejs.org/en/download/)
