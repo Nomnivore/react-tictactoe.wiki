@@ -6,6 +6,7 @@ This training module is designed to get you started with React by briefly coveri
   - You can check your installation and version by typing `node -v` in a terminal.
   - You can [download Node.js here](https://nodejs.org/en/download/)
 - [Visual Studio Code](https://code.visualstudio.com) (Recommended)
+- Good understanding of both HTML and JavaScript
 - Basic understanding of JS [object destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment) and [arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
 
 ## Training Module Overview
@@ -64,7 +65,7 @@ Next, we'll start a live development server by running the following command so 
 npm run dev
 ```
 
-### Creating the board
+### Creating the Board
 The basic concept is to store our X and O placement data in an array and use React to convert that into the 3x3 board on the screen.
 
 The first thing we will need to do is create a variable containing our board's current state. 
@@ -139,7 +140,7 @@ export const Square = ({ idx, value }) => {
 
 [Checkpoint 1 Snapshot]()
 
-### Adding click functionality and alternating turns
+### Adding Click Functionality and Alternating Turns
 We need another variable to determine which player's turn it is. Just like with our board squares, we are going to use another `useState` hook with a default value of `true`.
 
 **Add the following lines** to the top of your App component:
@@ -207,4 +208,127 @@ You should now be able to test the functionality of clicking on a square and wat
 
 [Checkpoint 2 Snapshot]()
 
-### Game over!
+### Checking Game Over and Resets
+We're going to add an element to our App JSX to display the game over message. This time, we'll take advantage of the `useRef` hook to store a reference to the message element. We're also going to use another `useState` hook to check if the game is over or not.
+
+**Let's add both of these hooks now** to the top of our App component.
+```js
+// App.jsx
+
+// const [turnX, ...
+const [gameOver, setGameOver] = useState(false);
+const winMsg = useRef(null);
+```
+
+**Add the "winMsg" `span` to our return JSX** and use the `ref=` attribute to bind this element to our `useRef` variable declared in the last snippet.
+```jsx
+// App.jsx
+
+// </h2>
+
+<span className="winMsg" ref={winMsg}></span>
+
+// <div className="board"> ...
+```
+
+**While we're at it, we can add a guard clause to our `squareClicked` function** and prevent square clicks after a game ends.
+```js
+// App.js
+
+// function squareClicked(idx) {
+  if (gameOver) return;
+
+  // setSquares( ...
+```
+
+Here is the function that checks for a game winner or draw. It simply loops over the valid win conditions and checks if any of the trios match.
+
+**Add this inside the App component above the return statement:**
+```js
+// App.js
+
+function checkWinner() {
+  const conditions = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ];
+
+  for (const condition of conditions) {
+    if (
+      squares[condition[0]] == squares[condition[1]] &&
+      squares[condition[1]] == squares[condition[2]]
+    ) {
+      return squares[condition[0]]; // returns "X" or "O"
+    }
+  }
+
+  // check draw
+  if (squares.some((val) => val === null)) {
+    // there are turns left
+    return false;
+  } else {
+    return "DRAW";
+  }
+}
+
+// return ( ...
+```
+
+So we have the function that checks for winners, but where do we call it? That is where our first `useEffect` hook comes in. The function passed into the `useEffect` will run each time the component rendered, after rendering. Since clicking on an open square causes it to re-render, this is the perfect time to check if someone has won the game.
+
+**Let's add that hook now,** in our App component just after the rest of our hook declarations.
+```js
+// App.jsx
+
+// const winMsg = ...
+
+useEffect(() => {
+  const winner = checkWinner();
+  if (winner) {
+    setGameOver(true);
+    if (winner == "DRAW") {
+      winMsg.current.innerText = "It's a draw!";
+    } else {
+      winMsg.current.innerText = winner + " wins!";
+    }
+  } else {
+    winMsg.current.innerText = "";
+  }
+});
+```
+
+First, we check if there is a winner/draw. If not, simply clear `winMsg` text. If there is a winner, we need to set the `gameOver` state to `true`, and because this value is not dependent on previous state we can pass in the value directly instead of using a callback function. After that, the message is once again set to reflect the status of the game. Notice how we are using `winMsg.current` to access the _current value_ of the reference `winMsg`.
+
+At this point, we can click squares to take turns and the game will detect when the game is over, preventing us from clicking more squares. Now that we have all of our state variables, we can make the reset function and set the state variables back to their defaults.
+
+**Add this function to your App component**, anywhere after the hooks and before the return statement:
+```js
+// App.jsx
+
+function resetGame() {
+  setSquares(new Array(9).fill(null));
+  setTurnX(true);
+  setGameOver(false);
+}
+```
+
+It's pretty simple, but it's a great demonstration of how powerful React can be. Just by resetting our state variables, our app is back to a clean slate. Let's wire our `<button>` up to this function using the `onClick=` attribute.
+
+**Change the `<button>` element to look like this**, inside the App component's return statement:
+```jsx
+// App.jsx
+
+// <div className="board" ...
+
+<button onClick={resetGame}>Reset</button>
+```
+
+Test your application and ensure that there are no errors. your app now has full functionality!
+
+[Checkpoint 3 Snapshot]()
