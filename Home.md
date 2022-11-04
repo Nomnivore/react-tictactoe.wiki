@@ -261,6 +261,7 @@ function checkWinner() {
 
   for (const condition of conditions) {
     if (
+      squares[condition[0] &&
       squares[condition[0]] == squares[condition[1]] &&
       squares[condition[1]] == squares[condition[2]]
     ) {
@@ -331,7 +332,7 @@ It's pretty simple, but it's a great demonstration of how powerful React can be.
 
 Test your application and ensure that there are no errors. your app now has full functionality!
 
-[Checkpoint 3 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/42666ffe4c5c73c7ba5fa269344a479315615f2a)
+[Checkpoint 3 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/3b9c008ef1a31abbbdb9cc2a440301825c376ee2)
 
 ### Extra: Rainbow Hovers for Squares
 
@@ -461,7 +462,7 @@ Your app should now have some fancy border styles and color highlights on hover!
 
 ![image](https://user-images.githubusercontent.com/6979410/200028981-30cc124a-32b2-4f39-bc1e-795ea6904d0b.png)
 
-[Checkpoint 4 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/d67e4b58f32e705a2fc5b2e6952001c02c25e102)
+[Checkpoint 4 Snapshot](https://github.com/Nomnivore/react-tictactoe/tree/27e0405fe9bf6a6f6b2fc9d175bde3a19774b095)
 
 ### Bonus Challenge
 If you'd like to practice further by applying React concepts on your own, try making further modifications and adding additional features to this application. You won't be provided the code for these and they may require additional research, but generous hints will be provided if needed. Good luck!
