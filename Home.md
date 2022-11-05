@@ -39,8 +39,13 @@ The easiest way to start a React project with Vite is to use the most recent ver
 
 Congratulations on starting a React application! Now you can start customizing your application to suit your needs. If you only want to use the App.css file for visual customizations, remember to delete references to the other one from index.html. 
 
-## Using JSX to interop JS and HTML
+## Using JSX to Interop JS and HTML
 
+If you tried creating a React application in the previous step you may have noticed that the index.html code does not contain many elements. In fact, the only major things it includes are things that mess with the title, and a script tag to a JSX file. However, if you look at the page running it has a functioning button and some pictures. This is all accomplished within the JSX code.
+
+The JSX file accomplishes this by returning code that is very similar to HTML, but due to it being within a JavaScript file, it is easier to add functionality to your page. For example, the default page that is created has a button with a number that goes up with each click. While JavaScript usually requires several parts to make this button work, JSX only requires two parts. First is a useState hook that will be discussed later, and second is the button that utilizes this hook like so ```<button onClick={() => setCount((count) => count + 1)}>count is {count}</button>```.
+
+Another significant difference between normal HTML and JSX is the fact that in order to use classes in HTML elements to direct css, you must use className=”name” instead of class=”name”. This is due to the fact that classes are a type of React component, so JSX needs to use className for HTML classes to allow for both to exist in the same file without conflict.
 
 
 ## React Components
