@@ -52,13 +52,48 @@ Another significant difference between normal HTML and JSX is the fact that in o
 
 
 
-## Common React Hooks
+## Intro to React Hooks
+
+Hooks are something that React added to make it easier to add and update information throughout the project. If you created an application in an earlier section, then you may have noticed that instead of the code for the button needing to reference ```this``` a lot (i.e. ```<button onClick={() => this.setState({ count: this.state.count + 1 })}>```), it uses something called setCount similar to this ```<button onClick={() => setCount(count + 1)
+}>```. You may also notice that the process of creating count is far shorter than usual. This is due to the useState react hook, which will be explained in more detail, along with two other common React Hooks, useEffect and useRef. If you are having trouble using one of these hooks, make sure you have imported all of them at the top of the document. If all three are being used the import line should look similar to the line below.
+```js
+import { useState, useEffect, useRef } from 'react'
+```
 
 ### useState
 
+useState is a hook that allows variables to stick around even after the App function rerenders. It does this by declaring a state variable that acts in the same way as this.state, meaning the application will continue to hold onto the variable after the function is exited. useState requires only one argument, the initial value of the variable. This initial value can be anything you like, as long as it is the same data type as what you want the variable to be. For example, in the lab at the end of the module you will see that you can use the useState variable to create a boolean with a default true state or an array filled with null. 
+
+If you created an application in the Vite section, you may have noticed that the full line of code for creating a variable with useState is ```const [count, setCount] = useState(0)```. While we have spent some time evaluating the right half of this declaration, the left half is equally important to understand, especially the setCount portion, which you should recognize from the introduction. In this example, count is the variable that receives the default value, while setCount is a function that can be called later to change this value. This simplifies the process of updating the variable quite a bit because instead of having to do ```this.setState({ count: this.state.count + 1 })``` to increase the variable you only need to call the function like this ```setCount(count + 1)```
+
 ### useEffect
 
+useEffect hooks are something that run every time the application finishes rendering. This is useful for situations where you want the application to figure something out after everything else has been updated. For example, if you wanted to update the basic application that Vite creates to change the title every 10 clicks, you could add something like this. 
+```js
+useEffect(() => {
+   if (count % 10 == 0 && count != 0){
+     document.title = “Over ${count} clicks”;
+   }
+ });
+```
+
+You can have multiple useEffects in the same file, which is useful for situations where you want certain things to occur only when a specific variable is changed. For example, if the default Vite application had two buttons, one for count1 and one for count2, the previous code could be updated to make the document title only use count1’s total, and as a result you only need this useEffect to run when button1 is clicked. To do that a useEffect similar to the one below could be used.
+
+```js
+useEffect(() => {
+   if (count1 % 10 == 0 && count1 != 0){
+     document.title = “Over ${count1} clicks”;
+   }
+ }, [count1]);
+```
+
+Because ```[count1]``` is specified at the end, it makes it possible for me to add a useEffect before it, maybe one that uses both counts for the title, with the count1 useEffect being ignored if someone keeps clicking button2.
+
 ### useRef
+
+useRef is somewhat similar to useState, with one of the largest differences being the fact that using the variable created with useRef will not cause a rerender. This is important because if your code includes useEffect, there may be times that you want to update something on the page without having it trigger. You can use useRef by creating a variable like this ```const importantMsg = useRef(“Insert important text here”);```, then you could reference it in your JSX like this ```<span ref={importantMsg}></span>``` to put the message on your page. Alternatively, you could also display the content by using ```<span>{importantMsg.current}</span>```
+
+You may have noticed that the left half of the variable declaration did not include a setImportantMsg. That is because instead of using a function to update the contents, you use ```.current```, so updating ```importantMsg``` instead looks like ```importantMsg.current.innerText = "MESSAGE!";``` if your JSX used ```ref=```, or ```importantMsg.current = "message";``` if you displayed it using ```{importantMsg.current}```.
 
 
 ## Component Lifecycle
