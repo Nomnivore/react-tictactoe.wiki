@@ -142,35 +142,31 @@ You may have noticed that the left half of the variable declaration did not incl
 
 
 ## Component Lifecycle
-To help tie everything together, let's summarize the cycle that a component goes through.
+To help tie everything together, let's summarize the cycle that a component goes through. It is important to understand how everything happens under the hood to know why and where React hooks are important. We'll discuss this further later in this section.
 
-Some terminology for lifecycle functions that were used in the older *class components* will be introduced, but they are not important to memorize for this module, and are provided as you may run into them while researching the subject further.
+You can think of a React component like a program on your computer. First, you install the program *(initialization & mounting)*. You are notified later that it has updates available (state has changed), so you install updates *(updating)*. When you are done with the program, you uninstall it from your machine (unmounting) which performs various cleanup actions such as clearing cache or deleting temporary files.
+
+Here is what that process looks like with a React component:
 
 ### Initialization
-* The component is instantiated `constructor()` along with any declared variables (like `useState` hooks or otherwise).
+* The component is instantiated along with any declared variables (like `useState` and `useRef` hooks or otherwise).
 * This is done only once, on page load.
 
 ### Mounting (first render)
-* Component is prepared for mounting.
-  * In earlier versions of React, this would be an additional event for class components (`componentWillMount()`) that fires after initialization but before rendering, but this usage is now deprecated.
 * Component is rendered on the page (the `return` of a functional component)
-  * For class components, this is `render()`
 * `useEffect` hooks are called, where dependencies allow. If you only want an effect to run on the first render, you would use `useEffect(myFunc, [])` where `myFunc` is any function.
-  * For class components, this is `componentDidMount()`
 
 ### Updating (subsequent renders)
 * Happens when the component's state is updated (with the setter function provided by `useState`)
-  * For class components, this is `setState()`
 * The component is rendered again, updating the page's HTML to show changes
-  * For class components, this is `render()`
 * `useEffect` hooks are called, where dependencies allow.
-  * For class components, this is `componentDidUpdate()`
 
 ### Unmounting
 * When a component is removed from the page, it is "unmounted."
 * *Cleanup functions* returned by your `useEffect` hooks are ran. This is useful for doing things such as aborting pending API calls and more.
-  * For class components, this is `componentWillUnmount()`
 
+
+By knowing this order of operations, it becomes clear that `useEffect` and `useState`, in particular, are very powerful hooks. `useState` allows us to declare which variables should change how our application looks, and `useEffect` allows us to perform certain actions after a page loads or renders, such as calls to an external API, and perform any necessary cleanup operations that may be warranted as a result.
 
 
 ## Lab
@@ -631,3 +627,4 @@ We want to keep a tally of how many games each player wins and display a simple 
 
 ## Additional Resources
 [Node Installer](https://nodejs.org/en/download/)
+[Using React’s useEffect Hook with lifecycle methods (LogRocket)](https://blog.logrocket.com/using-react-useeffect-hook-lifecycle-methods/)
