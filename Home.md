@@ -22,9 +22,18 @@ This training module is intended to help people new to React understand some of 
 
 ## Introduction to React (What is React)
 
-React is a framework for JavaScript that makes it easy to create a webpage that users can interact with. React accomplishes this using three things, Components that can be called to accomplish tasks, Hooks that will allow information to be kept between renders, and JSX that allows you to pass html like code from your JavaScript to the page. 
+React is a declarative JavaScript library for creating user interfaces. It is used in many popular large scale websites such as Facebook, Instagram, AirBnB, Netflix, and many more. React is primarily made up of three main parts that we will cover in this module: Components that can be separated and organized by their purpose and reused, hooks that allow you to persist state between renders and perform actions at specific parts of the components lifecycle (more below), and JSX that allows you to use an HTML-like syntax alongside JavaScript to create a webpage.
 
-The main reason "good understanding of both HTML and JavaScript" is included in the list of requirements is the fact that while these may be new concepts to you, they will still utilize basic concepts like arrow functions and calling the class of a specific html element.
+
+Some benefits of using React include:
+* **It's flexible.** React is an unopinionated framework, which means developers have the freedom to structure their applications in whatever way they prefer. This allows both small-scale and large-scale applications to be easy to read, refactor, and extend.
+* **It's powerful.** React handles a lot of tedious actions under the hood, such as updating the DOM in response to changes, meaning you can write less boilerplate code and more business code.
+* **It's fast.** React has optimized the operation of updating the DOM (the HTML content of a page) by only changing the content that is necessary. It does this all for you, which improves the developer experience. It also has a small file-size footprint compared to its competitors, making the initial page load faster even on slower connections.
+* **It has great support.** React was built and is maintained by a team at Facebook and the open-source community. It is used in thousands of major websites worldwide, has millions of downloads per week, and is one of the top repositories over on [GitHub](https://github.com/facebook/react). It's popularity and vast use means it has great support for any issues that arise, tons of add-ons developed to solve common problems, and much more.
+
+React applications are often called Single Page Applications (SPAs) because instead of splitting your website into many HTML pages, you declare a set of React components and let react handle which elements are being shown on the page based on the application's state and user activity (such as clicking a button).
+
+Before learning React, you should be familiar with the fundamentals of both HTML and JavaScript, including newer features such as arrow functions and destructuring assignment, as these are concepts that are widely used in the world of React and will be utilized but not taught in this module.
 
 ## Starting a React Project with Vite
 
@@ -626,5 +635,5 @@ We want to keep a tally of how many games each player wins and display a simple 
 
 
 ## Additional Resources
-[Node Installer](https://nodejs.org/en/download/)
-[Using React’s useEffect Hook with lifecycle methods (LogRocket)](https://blog.logrocket.com/using-react-useeffect-hook-lifecycle-methods/)
+* [Node Installer](https://nodejs.org/en/download/)
+* [Using React’s useEffect Hook with lifecycle methods (LogRocket)](https://blog.logrocket.com/using-react-useeffect-hook-lifecycle-methods/)
