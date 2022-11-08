@@ -7,7 +7,7 @@ This training module is designed to get you started with React by briefly coveri
   - You can [download Node.js here](https://nodejs.org/en/download/)
 - [Visual Studio Code](https://code.visualstudio.com) (Recommended)
 - Good understanding of both HTML and JavaScript
-- Basic understanding of JS [object destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment) and [arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)
+- Basic understanding of JS [object destructuring assignment](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment), [arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions), and [ES6 Modules (import/export)](https://www.digitalocean.com/community/tutorials/js-modules-es6)
 
 ## Training Module Overview
 
@@ -49,8 +49,53 @@ Another significant difference between normal HTML and JSX is the fact that in o
 
 
 ## React Components
+Components in React are a way of splitting your webpage into individual, reusable pieces. Essentially, a component is a JavaScript function that returns JSX and can optionally accept properties as arguments.
 
+Here is an example of a simple function component:
+```jsx
+function ColorDisplay({ color }) {
+  return <p>My favorite color is {color}.</p>
+}
+```
 
+Note that this function is using object destructuring syntax to read the component's properties. This is a React convention and is equivalent to the following:
+```jsx
+function ColorDisplay(props) {
+  return <p>My favorite color is {props.color}.</p>
+```
+
+We can now use this component as a child of other components with the following JSX syntax:
+```jsx
+<ColorDisplay color="purple" />
+```
+
+Another recommended React convention is to place each component in its own unique file. If you do this, be sure to export the function and import it in any other file you wish to use it in. If you aren't sure how to do this, refer to the article on ES6 Modules at the top of this training module or explore the code used in the Lab below for an example.
+
+If you take a look at the default app structure provided by Vite using `npm create`, you might notice that `App` is, itself, a component. This is crucial to understand because components are the fundamental building blocks of a React interface, not a lesser used extension of its capabilities.
+
+Let's look at how we might add our `ColorDisplay` element to our App.
+```jsx
+// ColorDisplay.jsx
+
+// using arrow function syntax here
+export const ColorDisplay = ({ color }) => {
+  return <p>My favorite color is {color}.</p>
+}
+```
+```jsx
+// App.jsx
+
+import { ColorDisplay } from "./ColorDisplay"
+
+function App() {
+  return (
+    <div>
+      <h1>My favorites</h1>
+      <ColorDisplay color="purple" />
+    </div>
+  )
+}
+```
 
 ## Intro to React Hooks
 
@@ -97,6 +142,34 @@ You may have noticed that the left half of the variable declaration did not incl
 
 
 ## Component Lifecycle
+To help tie everything together, let's summarize the cycle that a component goes through.
+
+Some terminology for lifecycle functions that were used in the older *class components* will be introduced, but they are not important to memorize for this module, and are provided as you may run into them while researching the subject further.
+
+### Initialization
+* The component is instantiated `constructor()` along with any declared variables (like `useState` hooks or otherwise).
+* This is done only once, on page load.
+
+### Mounting (first render)
+* Component is prepared for mounting.
+  * In earlier versions of React, this would be an additional event for class components (`componentWillMount()`) that fires after initialization but before rendering, but this usage is now deprecated.
+* Component is rendered on the page (the `return` of a functional component)
+  * For class components, this is `render()`
+* `useEffect` hooks are called, where dependencies allow. If you only want an effect to run on the first render, you would use `useEffect(myFunc, [])` where `myFunc` is any function.
+  * For class components, this is `componentDidMount()`
+
+### Updating (subsequent renders)
+* Happens when the component's state is updated (with the setter function provided by `useState`)
+  * For class components, this is `setState()`
+* The component is rendered again, updating the page's HTML to show changes
+  * For class components, this is `render()`
+* `useEffect` hooks are called, where dependencies allow.
+  * For class components, this is `componentDidUpdate()`
+
+### Unmounting
+* When a component is removed from the page, it is "unmounted."
+* *Cleanup functions* returned by your `useEffect` hooks are ran. This is useful for doing things such as aborting pending API calls and more.
+  * For class components, this is `componentWillUnmount()`
 
 
 
