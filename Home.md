@@ -144,7 +144,7 @@ You may have noticed that the left half of the variable declaration did not incl
 ## Component Lifecycle
 To help tie everything together, let's summarize the cycle that a component goes through. It is important to understand how everything happens under the hood to know why and where React hooks are important. We'll discuss this further later in this section.
 
-You can think of a React component like a program on your computer. First, you install the program *(initialization & mounting)*. You are notified later that it has updates available (state has changed), so you install updates *(updating)*. When you are done with the program, you uninstall it from your machine (unmounting) which performs various cleanup actions such as clearing cache or deleting temporary files.
+You can think of a React component like a program on your computer. First, you install the program *(initialization & mounting)*. You are notified later that it has updates available *(state has changed)*, so you install updates *(updating)*. When you are done with the program, you uninstall it from your machine *(unmounting)* which performs various cleanup actions such as clearing cache or deleting temporary files.
 
 Here is what that process looks like with a React component:
 
