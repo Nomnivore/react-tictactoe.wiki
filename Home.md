@@ -296,6 +296,8 @@ In this section of the training module we are going to develop a simple TicTacTo
 
 Code snippets provided in this tutorial may contain comments `// like this...` indicating the location of surrounding code. These comments are purely to help provide context and do not need to be copied into your project.
 
+You can also view a [live video demonstration](https://www.youtube.com/watch?v=8IYUrgZNw2Q) of this lab to follow along.
+
 ### Getting Started
 Start off by downloading our [starter files](https://github.com/Nomnivore/react-tictactoe/tree/starter) to your local machine, which contain a barebones React/Vite app containing a bit of the boilerplate code and CSS styles for the project.
 
