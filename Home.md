@@ -218,7 +218,7 @@ useEffect(() => {
 }, [])
 ```
 
-You can also return another function inside of your `useState` hook, and React will call this function when the component is removed from the page. This can be useful for effects that need cleaning up, such as aborting an in-progress API call, terminating subscriptions and event listeners, and other time-consuming actions.
+You can also return another function inside of your `useEffect` hook, and React will call this function when the component is removed from the page. This can be useful for effects that need cleaning up, such as aborting an in-progress API call, terminating subscriptions and event listeners, and other time-consuming actions.
 
 ```js
 useEffect(() => {
