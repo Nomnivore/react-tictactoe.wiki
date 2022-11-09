@@ -218,6 +218,18 @@ useEffect(() => {
 }, [])
 ```
 
+You can also return another function inside of your `useState` hook, and React will call this function when the component is removed from the page. This can be useful for effects that need cleaning up, such as aborting an in-progress API call, terminating subscriptions and event listeners, and other time-consuming actions.
+
+```js
+useEffect(() => {
+  console.log("Component loaded, requesting data from API")
+
+  return () => {
+    console.log("Component unloaded, aborting API request")
+  }
+}, [])
+```
+
 ### useRef
 
 `useRef` is somewhat similar to `useState`, with one of the largest differences being the fact that updating the variable created with `useRef` will not cause the component to rerender. This is important because if your code includes `useEffect`, there may be times that you want to update something on the page without having it trigger. You can also use `useRef` to keep track of the reference of an HTML element between renders, and this is the most common application of the `useRef` hook. Let's see an example of this.
