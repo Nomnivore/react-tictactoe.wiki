@@ -187,9 +187,11 @@ setCount((oldCount) => oldCount + 1)
 
 ### useEffect
 
-`useEffect` hooks allow you to execute a function after a component finishes rendering, among other uses. This is useful for situations where you want the application to figure something out after everything else has been updated. For example, if you wanted to update the basic application that Vite creates to change the title every 10 clicks, you could add something like this. 
+`useEffect` hooks allow you to execute a function after a component finishes rendering, among other uses. This is useful for situations where you want the application to figure something out after everything else has been updated. Use effect can take two arguments, a function that is run, and an optional dependency array at the end. For example, if you wanted to update the basic application that Vite creates to change the title every 10 clicks, you could add something like this above the App's return. 
+
 ```js
 useEffect(() => {
+   console.log(Count changed to {count})
    if (count % 10 == 0 && count != 0){
      document.title = “Over ${count} clicks”;
    }
@@ -200,31 +202,18 @@ You can have multiple useEffects in the same file, which is useful for situation
 
 ```js
 useEffect(() => {
+   console.log(Count1 changed to {count1})
    if (count1 % 10 == 0 && count1 != 0){
      document.title = “Over ${count1} clicks”;
    }
  }, [count1]);
 ```
 
-So to recap, `useEffect` is essentially a function that accepts another function as the first argument, and optionally an array of dependencies as a second argument.
+The dependency array can accept any number of variables, including zero variables, which is just an empty array as the second argument. Using an empty dependency array allows you to create a `useEffect` that only runs the first time the app renders. For example, if you wanted to create a `useEffect` for the basic Vite button application that changed the title to something unique after the app initializes, you could use something like the code below.
 
-If you omit the dependency array, the function will be called after each component render.
 ```js
 useEffect(() => {
-  console.log("Rendered!")
-})
-```
-
-If you provide one or more variables in the dependency array, the function will only be called after the component renders **if** one of the values changed.
-```js
-useEffect(() => {
-  console.log("Count changed!")
-}, [count])
-```
-
-If you provide an **empty array** as the second argument, the function will only run after the *first* render of the component.
-```js
-useEffect(() => {
+  document.title("Ready for clicks")
   console.log("Component loaded")
 }, [])
 ```
