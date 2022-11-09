@@ -20,7 +20,7 @@ This training module is intended to help people new to React understand some of 
 - Understand the lifecycle of a component
 - Understand state management using React Hooks
 
-## Introduction to React (What is React)
+## Introduction to React
 
 React is a declarative JavaScript library for creating user interfaces. It is used in many popular large scale websites such as Facebook, Instagram, AirBnB, Netflix, and many more. React is primarily made up of three main parts that we will cover in this module: Components that can be separated and organized by their purpose and reused, hooks that allow you to persist state between renders and perform actions at specific parts of the components lifecycle (more below), and JSX that allows you to use an HTML-like syntax alongside JavaScript to create a webpage.
 
@@ -133,9 +133,9 @@ function App() {
 }
 ```
 
-## Intro to React Hooks
+## React Hooks
 
-Hooks are a feature of React that allow you to *hook* into React's "under the hood" features, like managing state or running code on render. If you created an application in an earlier section, then you may have noticed that instead of the code for the button needing to reference `this` a lot (i.e. `<button onClick={() => this.setState({ count: this.state.count + 1 })}>`), it uses a function called `setCount` like this: `<button onClick={() => setCount(count + 1)
+Hooks are a feature of React that allow you to *hook* into and take advantage of React's "under the hood" features, like managing state or running code on render, using special functions. If you created an application in an earlier section, then you may have noticed that instead of the code for the button needing to reference `this` a lot (i.e. `<button onClick={() => this.setState({ count: this.state.count + 1 })}>`), it uses a function called `setCount` like this: `<button onClick={() => setCount(count + 1)
 }>`. You may also notice that the process of creating count is far shorter than usual. This is due to the `useState` react hook, which will be explained in more detail, along with two other common React hooks, `useEffect` and `useRef`. If you are having trouble using any of these hooks, make sure you have imported them at the top of the file. If all three are being used the import line would look similar to this:
 ```js
 import { useState, useEffect, useRef } from 'react'
@@ -143,13 +143,51 @@ import { useState, useEffect, useRef } from 'react'
 
 ### useState
 
-useState is a hook that allows variables to stick around even after the App function rerenders. It does this by declaring a state variable that acts in the same way as this.state, meaning the application will continue to hold onto the variable after the function is exited. useState requires only one argument, the initial value of the variable. This initial value can be anything you like, as long as it is the same data type as what you want the variable to be. For example, in the lab at the end of the module you will see that you can use the useState variable to create a boolean with a default true state or an array filled with null. 
+`useState` is a function that allows data to persist even after the component rerenders. It does this by providing a state variable containing the data and a function that updates the data, and manages the persistence for you. Without it, a regular variable (such as `let count = 0`) will be reset to its initial value (`0` in this case) on each render. `useState` requires just one argument which will be used as the default value of the data and can be anything you'd like, though it is recommended to use the same data type that it will contain later on.
 
-If you created an application in the Vite section, you may have noticed that the full line of code for creating a variable with useState is ```const [count, setCount] = useState(0)```. While we have spent some time evaluating the right half of this declaration, the left half is equally important to understand, especially the setCount portion, which you should recognize from the introduction. In this example, count is the variable that receives the default value, while setCount is a function that can be called later to change this value. This simplifies the process of updating the variable quite a bit because instead of having to do ```this.setState({ count: this.state.count + 1 })``` to increase the variable you only need to call the function like this ```setCount(count + 1)```
+Let's look at the `useState` hook that is in our default Vite app:
+```js
+const [count, setCount] = useState(0)
+```
+In this case, the initial value for `count` is `0`.
+
+While we have spent some time evaluating the right half of this declaration, the left half is equally important to understand, especially the `setCount` portion, which you should recognize from the introduction. `useState` actually returns an array with two values, and we use destructuring assignment to declare two variables. Note that the following syntax, while less elegant, would achieve the same result:
+
+```js
+const countState = useState(0)
+const count = countState[0]
+const setCount = countState[1]
+```
+As  you can see, the destructuring assignment allows us to condense these three lines in to one that is easier to read.
+
+Back to our example...
+```js
+const [count, setCount] = useState(0)
+```
+
+In this example, `count` is the variable that receives the default value, while `setCount` is a function that can be called later to change this value. 
+The `count` variable is updated by React upon each rerender to contain the data, and if we want to give React a new value for this data, we use the `setCount` function.
+
+To set the state to a value that is independent of its previous value, you simply pass the new value as an argument like so:
+```js
+setCount(5)
+```
+
+To set the state to a new value based on its current value, you pass in a function receiving on argument, and return the new value in that function. This sounds confusing, so let's see a couple examples.
+```js
+setCount(function(oldCount) {
+  return oldCount + 1
+})
+```
+
+We can also write this using arrow function syntax, and when reduced to one line, the `return` is implied. Example:
+```js
+setCount((oldCount) => oldCount + 1)
+```
 
 ### useEffect
 
-useEffect hooks are something that run every time the application finishes rendering. This is useful for situations where you want the application to figure something out after everything else has been updated. For example, if you wanted to update the basic application that Vite creates to change the title every 10 clicks, you could add something like this. 
+`useEffect` hooks allow you to execute a function after a component finishes rendering, among other uses. This is useful for situations where you want the application to figure something out after everything else has been updated. For example, if you wanted to update the basic application that Vite creates to change the title every 10 clicks, you could add something like this. 
 ```js
 useEffect(() => {
    if (count % 10 == 0 && count != 0){
@@ -158,7 +196,7 @@ useEffect(() => {
  });
 ```
 
-You can have multiple useEffects in the same file, which is useful for situations where you want certain things to occur only when a specific variable is changed. For example, if the default Vite application had two buttons, one for count1 and one for count2, the previous code could be updated to make the document title only use count1’s total, and as a result you only need this useEffect to run when button1 is clicked. To do that a useEffect similar to the one below could be used.
+You can have multiple useEffects in the same file, which is useful for situations where you want certain things to occur only when a specific variable is changed. It also makes code more readable by dividing unrelated actions into their own `useEffect`s. For example, if the default Vite application had two buttons, one for `count1` and one for `count2`, the previous code could be updated to make the document title only use count1’s total, and as a result you only need this useEffect to run when button1 is clicked. To do that a useEffect similar to the one below could be used.
 
 ```js
 useEffect(() => {
@@ -168,13 +206,60 @@ useEffect(() => {
  }, [count1]);
 ```
 
-Because ```[count1]``` is specified at the end, it makes it possible for me to add a useEffect before it, maybe one that uses both counts for the title, with the count1 useEffect being ignored if someone keeps clicking button2.
+So to recap, `useEffect` is essentially a function that accepts another function as the first argument, and optionally an array of dependencies as a second argument.
+
+If you omit the dependency array, the function will be called after each component render.
+```js
+useEffect(() => {
+  console.log("Rendered!")
+})
+```
+
+If you provide one or more variables in the dependency array, the function will only be called after the component renders **if** one of the values changed.
+```js
+useEffect(() => {
+  console.log("Count changed!")
+}, [count])
+```
+
+If you provide an **empty array** as the second argument, the function will only run after the *first* render of the component.
+```js
+useEffect(() => {
+  console.log("Component loaded")
+}, [])
+```
 
 ### useRef
 
-useRef is somewhat similar to useState, with one of the largest differences being the fact that using the variable created with useRef will not cause a rerender. This is important because if your code includes useEffect, there may be times that you want to update something on the page without having it trigger. You can use useRef by creating a variable like this ```const importantMsg = useRef(“Insert important text here”);```, then you could reference it in your JSX like this ```<span ref={importantMsg}></span>``` to put the message on your page. Alternatively, you could also display the content by using ```<span>{importantMsg.current}</span>```
+`useRef` is somewhat similar to `useState`, with one of the largest differences being the fact that updating the variable created with `useRef` will not cause the component to rerender. This is important because if your code includes `useEffect`, there may be times that you want to update something on the page without having it trigger. You can also use `useRef` to keep track of the reference of an HTML element between renders, and this is the most common application of the `useRef` hook. Let's see an example of this.
 
-You may have noticed that the left half of the variable declaration did not include a setImportantMsg. That is because instead of using a function to update the contents, you use ```.current```, so updating ```importantMsg``` instead looks like ```importantMsg.current.innerText = "MESSAGE!";``` if your JSX used ```ref=```, or ```importantMsg.current = "message";``` if you displayed it using ```{importantMsg.current}```.
+Declare a reference variable with the default value of `null` like this:
+```js
+const msgDisplay = useRef(null)
+```
+
+Then, use the `ref` attribute in a JSX element to tell React to assign the variable to that element:
+```jsx
+<p ref={msgDisplay}>No messages yet.</p>
+```
+
+Now we can directly alter that element by accessing the `current` property of our `msgDisplay` variable, like so:
+```js
+msgDisplay.current.innerText = "Hello world!"
+```
+
+You can also use `useRef` to store ordinary types of persisting data, and updating this data will not cause a component rerender.
+```jsx
+const myMsg = useRef("Hello world!")
+
+// in your JSX:
+<p>{myMsg.current}</p>
+```
+
+And to update:
+```js
+myMsg.current = "This will not cause our component to rerender."
+```
 
 
 ## Component Lifecycle
