@@ -37,24 +37,51 @@ Before learning React, you should be familiar with the fundamentals of both HTML
 
 ## Starting a React Project with Vite
 
-The easiest way to start a React project with Vite is to use the most recent version of Visual Studio Code (VSC). Vite is something that you should be able to use as long as you have Node version 16+ installed. If you open the terminal within VSC ( from the menu at the top or by pressing CTL + SHIFT + ` ), and type in node -v you can see what version you have installed. If you have the correct version of Node installed, you should now be able to create a React application using the following steps:
+Vite is a frontend development toolchain that makes working with React painless to set up. It provides you with the initial code structure, a development server with Hot Module Reloading (HMR) that allows you to quickly see your changes live, and build tools to prepare your application for deploying in a production environment.
 
-1. Open a Folder within the explorer. The next step will account for whether or not your folder already has things in it
-2. Type ```npm create vite folderName``` in the terminal. The folder name can be replaced with a ```.``` to use the current folder, but this will delete everything in the folder if you type y for the next prompt
-3. From the next two lists, use your arrow keys to select react, then javascript
-4. If you used ```npm create vite folderName``` in the previous step then you will need to enter the newly created folder using ```cd folderName```
-5. Type ```npm install``` in the terminal to have npm install all of the React requirements. This step should also be done for React applications that you download since you need to locally install these requirements.
-6. Type ```npm run dev``` in the terminal. You can go to the page being run by either copy/pasting the link VSC provides into a browser, or CTRL + Clicking the link.
+To start a React project with Vite, you will need Node v16+ installed on your machine, as well as terminal access. If you are developing in VSCode, you can open a terminal in the current folder by pressing *CTRL + SHIFT + `* on your keyboard or via the Terminal menu at the top. You can also check what version of node you have installed by typing `node -v` in the terminal. If these are set up properly, you can now create a React application using the following steps:
+
+1. Ensure that VSCode & your terminal are opened in the folder you want to start your project. The next step will account for whether or not your folder already has files inside
+2. Type `npm create vite folderName` in the terminal. The folder name can be replaced with a `.` to use the current folder, but this will delete everything currently in the folder if you type `y` for the next prompt
+3. From the next two lists, use your enter and arrow keys to select React, then JavaScript
+4. If you specified a folder name in the previous step then you will need to enter the newly created folder using `cd folderName`
+5. Type `npm install` in the terminal to have Node install all of the React dependencies. This step should also be done for any React applications that you download since you need to locally install these dependencies
+6. Type `npm run dev` in the terminal to start the development server. You can view the page live by either copy/pasting the link provided in the terminal into a browser, or CTRL + Clicking the link.
 
 Congratulations on starting a React application! Now you can start customizing your application to suit your needs. If you only want to use the App.css file for visual customizations, remember to delete references to the other one from index.html. 
 
 ## Using JSX to Interop JS and HTML
 
-If you tried creating a React application in the previous step you may have noticed that the index.html code does not contain many elements. In fact, the only major things it includes are things that mess with the title, and a script tag to a JSX file. However, if you look at the page running it has a functioning button and some pictures. This is all accomplished within the JSX code.
+If you created a React application in the previous step you may have noticed that the `index.html` file does not contain any of the page's content. In fact, it is mainly just the boilerplate HTML structure, such as the `<head>` section with title and meta elements, and an entry point to the JavaScript of your application. So how are we seeing a counter button, images, and other content on our live page? This is all because of React + JSX.
 
-The JSX file accomplishes this by returning code that is very similar to HTML, but due to it being within a JavaScript file, it is easier to add functionality to your page. For example, the default page that is created has a button with a number that goes up with each click. While JavaScript usually requires several parts to make this button work, JSX only requires two parts. First is a useState hook that will be discussed later, and second is the button that utilizes this hook like so ```<button onClick={() => setCount((count) => count + 1)}>count is {count}</button>```.
+JSX is an HTML-like syntax that is converted to proper JavaScript code by the dev and build tooling (in this case, Vite). JSX allows you to combine HTML and JavaScript to create webpage elements in an intuitive way, similar to templating languages in other web frameworks. For example, the default page created by Vite (in `App.jsx`) has a button with a number that increments with each click. While plain JavaScript usually requires several parts to make this button work, React can accomplish it with just two: First is a `useState` hook which will be discussed later on, and second is the button that utilizes the hook and displays its information like so:
+```jsx
+<button onClick={() => setCount((count) => count + 1)}>count is {count}</button>
+```
 
-Another significant difference between normal HTML and JSX is the fact that in order to use classes in HTML elements to direct css, you must use className=”name” instead of class=”name”. This is due to the fact that classes are a type of React component, so JSX needs to use className for HTML classes to allow for both to exist in the same file without conflict.
+You can embed JSX almost anywhere within a JavaScript file with the extension `.jsx`. This file extension tells Vite that there is React JSX code that will need to be transpiled during the build step. Most commonly, you will see JSX following a `return` statement of a function, like so:
+```jsx
+function App() {
+  return (
+    <div>
+      <h1>Hello world!</h1>
+    </div>
+  )
+}
+```
+This is also known as a *component*. We'll discuss this more in the next section.
+
+You can also use JSX elsewhere, such as the value of a variable:
+```jsx
+let myHeading = <h1>Hello world!</h1>
+```
+
+To embed a JavaScript object (such as an array, string, number, and more) in JSX, simply wrap the expression inside curly braces (`{}`), similar to other templating languages.
+```jsx
+// assume favColor = "purple" and was declared beforehand
+<p>My favorite color is {favColor}</p>
+<p>Two plus two is {2+2}.</p>
+```
 
 
 ## React Components
@@ -108,8 +135,8 @@ function App() {
 
 ## Intro to React Hooks
 
-Hooks are something that React added to make it easier to add and update information throughout the project. If you created an application in an earlier section, then you may have noticed that instead of the code for the button needing to reference ```this``` a lot (i.e. ```<button onClick={() => this.setState({ count: this.state.count + 1 })}>```), it uses something called setCount similar to this ```<button onClick={() => setCount(count + 1)
-}>```. You may also notice that the process of creating count is far shorter than usual. This is due to the useState react hook, which will be explained in more detail, along with two other common React Hooks, useEffect and useRef. If you are having trouble using one of these hooks, make sure you have imported all of them at the top of the document. If all three are being used the import line should look similar to the line below.
+Hooks are a feature of React that allow you to *hook* into React's "under the hood" features, like managing state or running code on render. If you created an application in an earlier section, then you may have noticed that instead of the code for the button needing to reference `this` a lot (i.e. `<button onClick={() => this.setState({ count: this.state.count + 1 })}>`), it uses a function called `setCount` like this: `<button onClick={() => setCount(count + 1)
+}>`. You may also notice that the process of creating count is far shorter than usual. This is due to the `useState` react hook, which will be explained in more detail, along with two other common React hooks, `useEffect` and `useRef`. If you are having trouble using any of these hooks, make sure you have imported them at the top of the file. If all three are being used the import line would look similar to this:
 ```js
 import { useState, useEffect, useRef } from 'react'
 ```
