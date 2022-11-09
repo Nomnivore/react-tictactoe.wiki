@@ -191,7 +191,7 @@ setCount((oldCount) => oldCount + 1)
 
 ```js
 useEffect(() => {
-   console.log(Count changed to {count})
+   console.log("Count changed to " + count)
    if (count % 10 == 0 && count != 0){
      document.title = “Over ${count} clicks”;
    }
@@ -202,7 +202,7 @@ You can have multiple useEffects in the same file, which is useful for situation
 
 ```js
 useEffect(() => {
-   console.log(Count1 changed to {count1})
+   console.log("Count1 changed to " + count1)
    if (count1 % 10 == 0 && count1 != 0){
      document.title = “Over ${count1} clicks”;
    }
