@@ -744,7 +744,11 @@ We want to keep a tally of how many games each player wins and display a simple 
 </details>
 
 ## Assessment
+You can test your knowledge following the concepts in this training module by taking the following assessment:
 
+[React Training Module Assessment](https://forms.gle/21biePM9Mh2MbPTM9)
+
+*You do not need to be signed in to take this quiz. Score and correct answers will be shown upon completion.*
 
 ## Additional Resources
 * [Node Installer](https://nodejs.org/en/download/)
